@@ -23,55 +23,75 @@ function useTyped(strings, typeSpeed = 55, backSpeed = 30) {
 }
 
 /* ─── Data ───────────────────────────────────────────────────────── */
-const ROLES = ["Cyber Security Specialist", "Creative Developer", "Problem Solver", "Full-Stack Enthusiast"];
+const ROLES = ["Software Developer"];
 
 const NAV = [
-  { id: "home",          label: "Home" },
-  { id: "about",         label: "About" },
-  { id: "projects",      label: "Projects" },
-  { id: "certifications",label: "Certifications" },
-  { id: "achievements",  label: "Achievements" },
-  { id: "contact",       label: "Contact" },
+  { id: "home",         label: "Home" },
+  { id: "about",        label: "About" },
+  { id: "projects",     label: "Projects" },
+  { id: "achievements", label: "Achievements" },
+  { id: "contact",      label: "Contact" },
 ];
 
 const EDUCATION = [
-  { school: "Atal Bihari Vajpayee IIITM, Gwalior",            degree: "M.Tech – Information & Cyber Security",           period: "2024 – 2026", score: "CGPA 7.21 / 10" },
-  { school: "Guru Gobind Singh College of Engineering, Nashik", degree: "B.E – Mechanical (Hons. Minor in AI & ML)",      period: "2020 – 2023", score: "CGPA 8.27 / 10" },
-  { school: "R. C. Patel Polytechnics, Shirpur",               degree: "Diploma – Mechanical Engineering",                period: "2017 – 2020", score: "81.95 %" },
-  { school: "R. R. Vidyalaya, Jalgaon",                        degree: "SSC",                                             period: "2017",        score: "84.40 %" },
+  { school: "ABV - IIITM, Gwalior",                            degree: "M.Tech – Information & Cyber Security",  period: "2024 – 2026", score: "CGPA 7.9 / 10" },
+  { school: "Guru Gobind Singh College of Engineering, Nashik", degree: "B.E – Mechanical Engineering",           period: "2020 – 2023", score: "CGPA 8.27 / 10" },
+  { school: "R. C. Patel Polytechnics, Shirpur",               degree: "Diploma – Mechanical Engineering",        period: "2017 – 2020", score: "81.95 %" },
+  { school: "R. R. Vidyalaya, Jalgaon",                        degree: "SSC",                                     period: "2017",        score: "84.40 %" },
 ];
 
 const SKILLS = [
-  { name: "C++",            pct: 90 },
-  { name: "Web Development",pct: 80 },
-  { name: "Cyber Security", pct: 75 },
-  { name: "Python",         pct: 70 },
+  {
+    category: "Languages",
+    tags: ["C++", "JavaScript", "SQL"],
+  },
+  {
+    category: "Frontend",
+    tags: ["React.js", "HTML", "CSS"],
+  },
+  {
+    category: "Backend",
+    tags: ["Node.js", "Express.js", "RESTful APIs", "Client–Server Architecture"],
+  },
+  {
+    category: "Databases",
+    tags: ["MySQL", "MongoDB"],
+  },
+  {
+    category: "Tools & Practices",
+    tags: ["VS Code"],
+  },
+  {
+    category: "Concepts",
+    tags: ["OOP", "STL", "Data Structures & Algorithms", "Debugging", "Problem Solving"],
+  },
 ];
-
-const TAGS = ["C++", "Python", "HTML", "CSS", "JavaScript", "Linux", "Networking"];
 
 const PROJECTS = [
   {
-    num: "01", emoji: "🛡️", title: "Malware Scanner",
-    desc: "Qt-based signature-driven malware scanner with GUI, progress indication, and detailed scan logging for accurate threat detection.",
-    stack: ["Qt", "Python"], live: true,
+    title: "AETO: AHP Based Efficient Task Offloading in IoT Fog Environment",
+    desc: "Proposed a multi-objective task offloading framework to minimize offloading latency and energy consumption in IoT–fog environments.",
+    points: [
+      "Designed a three-stage decision pipeline using AHP (ACW for criteria weights, ARD for node ranking) and a heuristic mapping algorithm, focusing on algorithm optimization and scalable system design.",
+      "Benchmarked against DBA, GPM, and RR baselines; achieved up to 26.91% reduction in delay and 28.41% reduction in energy usage across varying task loads and fog-node counts.",
+    ],
   },
   {
-    num: "02", emoji: "🏨", title: "Hotel Management System",
-    desc: "Java application automating hotel operations — booking, billing, staff roles, and secure records with role-based access and database support.",
-    stack: ["Java", "SQL"], live: false,
+    title: "AI-Driven Video Thumbnail Generation Web Application",
+    desc: "Built a responsive React.js web application to generate video thumbnails from text prompts and style inputs using effective state management.",
+    points: [
+      "Integrated AI image generation via API integration to dynamically produce customized, high-quality thumbnails from user prompts.",
+      "Implemented RESTful APIs using Node.js and Express.js following client–server architecture for scalable backend communication.",
+    ],
   },
   {
-    num: "03", emoji: "🏦", title: "Bank Management System",
-    desc: "Core banking simulator covering transactions, loan processing, robust exception handling, and data security principles.",
-    stack: ["Java", "OOP"], live: false,
+    title: "Prototype and Density-Based Novelty Detection",
+    desc: "Developed a Prototype and Density-Based Novelty Detection (PNDN) intrusion detection system to identify cyber attacks under dataset shift and zero-day scenarios using network flow features.",
+    points: [
+      "Implemented attack-centric detection using geometric prototype modeling and k-nearest neighbor density estimation, enabling robust detection without retraining or target-dataset adaptation.",
+      "Evaluated the system across CIC-IDS-2017, CIC-IDS-2019, and UNSW-NB15 datasets, demonstrating improved cross-dataset generalization and high precision/recall for zero-day attack detection.",
+    ],
   },
-];
-
-const CERTS = [
-  { title: "Programming Essentials in Python",    issuer: "Python Institute", year: "2023" },
-  { title: "Introduction to C Programming",       issuer: "TCSION",          year: "2023" },
-  { title: "Introduction to Artificial Intelligence", issuer: "TCSION",      year: "2023" },
 ];
 
 /* ─── CSS ────────────────────────────────────────────────────────── */
@@ -112,7 +132,6 @@ a { color: inherit; text-decoration: none; }
 /* Animations */
 @keyframes fadeUp  { from { opacity:0; transform:translateY(28px) } to { opacity:1; transform:translateY(0) } }
 @keyframes blink   { 0%,100%{opacity:1} 50%{opacity:0} }
-@keyframes barFill { from { width:0 } to { width:var(--w) } }
 @keyframes pulse   { 0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.35)} 50%{box-shadow:0 0 0 10px rgba(201,168,76,0)} }
 @keyframes float   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 
@@ -226,18 +245,21 @@ a { color: inherit; text-decoration: none; }
 .section { padding: 100px 32px; }
 .container { max-width: 1200px; margin: 0 auto; }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; margin-top: 3rem; }
-.skill-tags { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 2rem; }
+
+/* ── Skills ── */
+.skills-block { display: flex; flex-direction: column; gap: 1.4rem; }
+.skill-group { display: flex; flex-direction: column; gap: .5rem; }
+.skill-group-label {
+  font-family: var(--ff-mono); font-size: .7rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--gold); opacity: .8;
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: .45rem; }
 .skill-tag {
   font-family: var(--ff-mono); font-size: .75rem; font-weight: 500; letter-spacing: .04em;
   padding: .32rem .8rem; border-radius: 4px; border: 1px solid var(--border); color: var(--muted);
   transition: border-color .2s, color .2s;
 }
 .skill-tag:hover { border-color: var(--gold); color: var(--gold); }
-.skill-row { margin-bottom: 1.2rem; }
-.skill-meta { display: flex; justify-content: space-between; margin-bottom: .5rem; font-size: .83rem; font-weight: 500; }
-.skill-meta span:last-child { font-family: var(--ff-mono); color: var(--gold); }
-.skill-track { height: 3px; background: rgba(255,255,255,0.07); border-radius: 2px; overflow: hidden; }
-.skill-fill { height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--gold)); animation: barFill 1.3s ease forwards; }
 
 .edu-label { font-family: var(--ff-mono); font-size: .8rem; letter-spacing: .08em; color: var(--gold); margin-bottom: 1.2rem; text-transform: uppercase; }
 .edu-item {
@@ -268,37 +290,21 @@ a { color: inherit; text-decoration: none; }
 }
 .project-card {
   background: var(--navy); padding: 2.2rem 2rem;
-  transition: background .2s; display: flex; flex-direction: column; gap: 1rem;
+  transition: background .2s; display: flex; flex-direction: column; gap: .9rem;
 }
 .project-card:hover { background: var(--navy3); }
-.project-num  { font-family: var(--ff-mono); font-size: .72rem; letter-spacing: .1em; color: var(--gold); opacity: .7; }
-.project-icon { font-size: 2.2rem; line-height: 1; }
-.project-title { font-family: var(--ff-head); font-size: 1.35rem; font-weight: 700; color: var(--cream); line-height: 1.2; }
-.project-desc  { font-size: .88rem; line-height: 1.7; color: var(--muted); flex: 1; }
-.stack-tags  { display: flex; gap: .5rem; flex-wrap: wrap; }
-.stack-tag {
-  font-family: var(--ff-mono); font-size: .72rem; font-weight: 500;
-  padding: .22rem .6rem; border-radius: 4px;
-  background: rgba(74,158,186,0.12); color: var(--accent); border: 1px solid rgba(74,158,186,0.2);
+.project-num   { font-family: var(--ff-mono); font-size: .72rem; letter-spacing: .1em; color: var(--gold); opacity: .7; }
+.project-title { font-family: var(--ff-head); font-size: 1.2rem; font-weight: 700; color: var(--cream); line-height: 1.25; }
+.project-desc  { font-size: .88rem; line-height: 1.7; color: var(--muted); }
+.project-points { display: flex; flex-direction: column; gap: .55rem; padding-left: 0; list-style: none; flex: 1; }
+.project-point {
+  font-size: .83rem; line-height: 1.65; color: var(--muted);
+  display: flex; gap: .65rem; align-items: flex-start;
 }
-.project-links { display: flex; gap: .75rem; margin-top: .5rem; }
-.proj-link {
-  font-size: .8rem; font-weight: 600; font-family: var(--ff-mono); letter-spacing: .04em;
-  padding: .38rem .85rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.12);
-  color: var(--muted); transition: all .2s; cursor: pointer;
+.project-point::before {
+  content: '▸'; color: var(--gold); font-size: .75rem;
+  flex-shrink: 0; margin-top: .15rem; opacity: .8;
 }
-.proj-link:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.07); }
-
-/* ── Certifications ── */
-.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.2rem; margin-top: 3rem; }
-.cert-card {
-  background: var(--navy2); border: 1px solid var(--border); border-radius: 10px;
-  padding: 1.6rem 1.5rem; transition: border-color .2s, transform .2s;
-}
-.cert-card:hover { border-color: rgba(201,168,76,.4); transform: translateY(-3px); }
-.cert-badge  { font-size: 1.8rem; margin-bottom: .9rem; }
-.cert-title  { font-size: .97rem; font-weight: 600; color: var(--cream); margin-bottom: .4rem; line-height: 1.4; }
-.cert-issuer { font-family: var(--ff-mono); font-size: .75rem; color: var(--gold); }
 
 /* ── Achievements ── */
 .achievement-card {
@@ -428,7 +434,6 @@ export default function Portfolio() {
             <span className="nav-logo-dot" />
             Hitesh Ahirrao
           </div>
-
           <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
             {NAV.map(({ id, label }) => (
               <span
@@ -440,9 +445,8 @@ export default function Portfolio() {
               </span>
             ))}
           </nav>
-
           <button className="nav-toggle" onClick={() => setMenuOpen(o => !o)} aria-label="Toggle menu">
-            <span className="nav-bar" style={{ transform: menuOpen ? "rotate(45deg) translate(5px,5px)"  : "none" }} />
+            <span className="nav-bar" style={{ transform: menuOpen ? "rotate(45deg) translate(5px,5px)"   : "none" }} />
             <span className="nav-bar" style={{ opacity:   menuOpen ? 0 : 1 }} />
             <span className="nav-bar" style={{ transform: menuOpen ? "rotate(-45deg) translate(5px,-5px)" : "none" }} />
           </button>
@@ -452,15 +456,17 @@ export default function Portfolio() {
       {/* ── Hero ── */}
       <section id="home" className="hero">
         <div className="hero-inner fade-up">
-          <div className="hero-eyebrow">Portfolio · 2025</div>
-          <h1 className="hero-name">Hitesh <span>Ahirrao</span></h1>
+          <div className="hero-eyebrow">Portfolio</div>
+          <h1 className="hero-name">Hitesh Ahirrao</h1>
           <div className="hero-role">
             <strong>{typed}</strong>
             <span className="cursor">|</span>
           </div>
           <p className="hero-bio">
-            A tech enthusiast specializing in Information &amp; Cyber Security, passionate about building
-            secure systems and elegant digital experiences. Eager to innovate, learn, and collaborate.
+            M.Tech student skilled in C++, Python, OOP, and DSA, with hands-on full-stack development experience in React.js,
+            Node.js, Express.js, REST APIs, and SQL/MongoDB. Also experienced in Machine Learning, Pandas, NumPy,
+            scikit-learn and visualization with Matplotlib and Seaborn. Seeking to contribute to end-to-end software engineering
+            projects.
           </p>
           <div className="hero-actions">
             <button className="btn btn-primary" onClick={() => scrollTo("projects")}>View Projects →</button>
@@ -483,30 +489,32 @@ export default function Portfolio() {
             <h2 className="section-title">Background &amp; Skills</h2>
           </div>
           <div className="about-grid">
-            {/* Left */}
+
+            {/* Left — Bio + Technical Skills */}
             <div className="fade-up" style={{ animationDelay: ".1s" }}>
               <p style={{ fontSize: "1rem", lineHeight: 1.85, color: "var(--muted)", marginBottom: "2rem", fontWeight: 300 }}>
-                Hi, I'm Hitesh — a Master's student in Information &amp; Cyber Security at ABV-IIITM Gwalior.
-                I blend engineering fundamentals from my mechanical background with modern software development
-                and security expertise to create solutions that are both robust and meaningful.
+                Hi, I'm Hitesh — M.Tech student skilled in C++, Python, OOP, and DSA, with hands-on full-stack development experience in React.js,
+                Node.js, Express.js, REST APIs, and SQL/MongoDB. Also experienced in Machine Learning, Pandas, NumPy,
+                scikit-learn and visualization with Matplotlib and Seaborn. Seeking to contribute to end-to-end software engineering
+                projects.
               </p>
-              <div className="skill-tags">
-                {TAGS.map(t => <span key={t} className="skill-tag">{t}</span>)}
+
+              <div className="edu-label" style={{ marginBottom: "1rem" }}>Technical Skills</div>
+              <div className="skills-block">
+                {SKILLS.map((group) => (
+                  <div key={group.category} className="skill-group">
+                    <div className="skill-group-label">{group.category}</div>
+                    <div className="skill-tags">
+                      {group.tags.map(tag => (
+                        <span key={tag} className="skill-tag">{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
-              {SKILLS.map((s, i) => (
-                <div key={i} className="skill-row">
-                  <div className="skill-meta">
-                    <span>{s.name}</span>
-                    <span>{s.pct}%</span>
-                  </div>
-                  <div className="skill-track">
-                    <div className="skill-fill" style={{ "--w": `${s.pct}%` }} />
-                  </div>
-                </div>
-              ))}
             </div>
 
-            {/* Right */}
+            {/* Right — Education */}
             <div className="fade-up" style={{ animationDelay: ".2s" }}>
               <div className="edu-label">Education</div>
               {EDUCATION.map((e, i) => (
@@ -536,40 +544,14 @@ export default function Portfolio() {
           <div className="project-grid">
             {PROJECTS.map((p, i) => (
               <div key={i} className="project-card fade-up" style={{ animationDelay: `${i * .12}s` }}>
-                <div className="project-num">{p.num}</div>
-                <div className="project-icon">{p.emoji}</div>
+                <div className="project-num">0{i + 1}</div>
                 <div className="project-title">{p.title}</div>
                 <div className="project-desc">{p.desc}</div>
-                <div className="stack-tags">
-                  {p.stack.map(s => <span key={s} className="stack-tag">{s}</span>)}
-                </div>
-                {p.live && (
-                  <div className="project-links">
-                    <span className="proj-link">↗ Live Demo</span>
-                    <span className="proj-link">⌥ Source</span>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <div className="divider" />
-
-      {/* ── Certifications ── */}
-      <section id="certifications" className="section">
-        <div className="container">
-          <div className="fade-up">
-            <div className="section-label">03 — Certifications</div>
-            <h2 className="section-title">Credentials</h2>
-          </div>
-          <div className="cert-grid">
-            {CERTS.map((c, i) => (
-              <div key={i} className="cert-card fade-up" style={{ animationDelay: `${i * .12}s` }}>
-                <div className="cert-badge">🏅</div>
-                <div className="cert-title">{c.title}</div>
-                <div className="cert-issuer">{c.issuer} · {c.year}</div>
+                <ul className="project-points">
+                  {p.points.map((pt, j) => (
+                    <li key={j} className="project-point">{pt}</li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
@@ -582,7 +564,7 @@ export default function Portfolio() {
       <section id="achievements" className="section projects-bg">
         <div className="container">
           <div className="fade-up">
-            <div className="section-label">04 — Achievements</div>
+            <div className="section-label">03 — Achievements</div>
             <h2 className="section-title">Recognition</h2>
           </div>
           <div className="achievement-card fade-up">
@@ -607,7 +589,7 @@ export default function Portfolio() {
       <section id="contact" className="section contact-bg">
         <div className="container">
           <div className="fade-up">
-            <div className="section-label">05 — Contact</div>
+            <div className="section-label">04 — Contact</div>
             <h2 className="section-title">Get In Touch</h2>
           </div>
           <div className="contact-grid">
@@ -619,9 +601,9 @@ export default function Portfolio() {
               </p>
               <div className="contact-social">
                 {[
-                  { icon: "✉", label: "Email",    sub: "hiteshahirrao282001@gmail.com",  href: "mailto:hiteshahirrao282001@gmail.com" },
+                  { icon: "✉",  label: "Email",    sub: "hiteshahirrao282001@gmail.com",  href: "mailto:hiteshahirrao282001@gmail.com" },
                   { icon: "💼", label: "LinkedIn", sub: "linkedin.com/in/hitesh-ahirrao", href: "https://linkedin.com/in/hitesh-ahirrao" },
-                  { icon: "⌥", label: "GitHub",   sub: "github.com/Hitsahirrao",          href: "https://github.com/Hitsahirrao" },
+                  { icon: "⌥",  label: "GitHub",   sub: "github.com/Hitsahirrao",          href: "https://github.com/Hitsahirrao" },
                 ].map(s => (
                   <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="social-link">
                     <div className="social-icon">{s.icon}</div>
@@ -668,7 +650,7 @@ export default function Portfolio() {
       {/* ── Footer ── */}
       <footer className="footer">
         <div className="footer-copy">
-          © 2025 <span className="footer-name">Hitesh Ahirrao</span> · All rights reserved.
+          © 2026 <span className="footer-name">Hitesh Ahirrao</span> · All rights reserved.
         </div>
         <div className="footer-links">
           {["home", "projects", "contact"].map(id => (
